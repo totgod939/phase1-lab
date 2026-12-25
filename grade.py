@@ -21,7 +21,7 @@ def print_table(names,scross):
         print(f"{names[i]}\t{s}\t{result}")
 
 def print_summary(scores):
-    print("成绩统计")
+    print("成绩统计（班级）")
     print(f"人数:{len(scores)}")
     print(f"平均:{average(scores):.1f}")
     print(f"最高:{max(scores)} 最低{min(scores)}")

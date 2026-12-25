@@ -20,8 +20,28 @@ def print_table(names,scross):
         result = "及格" if s >= PASS_LINE else "不及格"
         print(f"{names[i]}\t{s}\t{result}")
 
+
+
+def distribution(scores):
+    counts = {"90+": 0, "80-89": 0, "70-79": 0, "60-69": 0, "<60": 0}
+    for s in scores:
+        if s >= 90:
+            counts["90+"] += 1
+        elif s >= 80:
+            counts["80-89"] += 1
+        elif s >= 70:
+            counts["70-79"] += 1
+        elif s >= 60:
+            counts["60-69"] += 1
+        else:
+            counts["<60"] += 1
+    for band, c in counts.items():
+        print(f"{band}: {c} 人")
+
+
+
 def print_summary(scores):
-    print("成绩统计")
+    print("成绩统计+分数段")
     print(f"人数:{len(scores)}")
     print(f"平均:{average(scores):.1f}")
     print(f"最高:{max(scores)} 最低{min(scores)}")
@@ -30,3 +50,4 @@ def print_summary(scores):
 if __name__=="__main__":
     print_table(names,scores)
     print_summary(scores)
+    distribution(scores)
